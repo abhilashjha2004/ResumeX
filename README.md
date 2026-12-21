@@ -2,6 +2,10 @@
 
 ResumeX is a practical, full-stack AI Resume Screening System built with **Python**, **FastAPI**, **Scikit-learn**, **SQLAlchemy**, and a clean **Bootstrap 5** web interface. It enables recruiters to upload multiple PDF or DOCX resumes, compare them against a target job description using Natural Language Processing (NLP), inspect matching and missing technical skills, and rank candidates automatically.
 
+- **Live Production App:** https://resumex-orcin.vercel.app
+- **Interactive API Docs:** https://resumex-orcin.vercel.app/api/docs
+- **GitHub Repository:** https://github.com/abhilashjha2004/ResumeX
+
 ---
 
 ## Features
@@ -75,6 +79,7 @@ ResumeX/
 │   └── test_app.py           # Automated API & workflow test suite
 ├── .env.example
 ├── .gitignore
+├── .python-version           # Pins Python 3.12 runtime for Vercel
 ├── requirements.txt
 ├── vercel.json
 └── README.md
@@ -87,7 +92,7 @@ ResumeX/
 ### 1. Clone the repository
 
 ```bash
-git clone <your-repo-url>
+git clone https://github.com/abhilashjha2004/ResumeX.git
 cd ResumeX
 ```
 
@@ -166,9 +171,10 @@ ResumeX implements a transparent, deterministic NLP pipeline without external pa
 
 ## Vercel Deployment Steps
 
-ResumeX is configured for Vercel via `api/index.py` and `vercel.json`:
-- `/api/*` requests are routed to the FastAPI serverless function (`api/index.py`).
-- Static frontend pages and assets (`frontend/*`) are served directly by Vercel.
+ResumeX is configured for Vercel's native FastAPI runtime via `api/index.py`, `vercel.json`, and `.python-version`:
+- `api/index.py` exports the FastAPI `app` from `backend/main.py`.
+- FastAPI serves both all `/api/*` endpoints and the static frontend files (`frontend/`) via `StaticFiles`, which Vercel optimizes at build time.
+- `.python-version` pins Python `3.12` on Vercel, and `vercel.json` configures `maxDuration` and `excludeFiles` for `api/index.py`.
 
 ### Important Note on Database Persistence on Vercel
 
@@ -192,7 +198,7 @@ Vercel serverless functions run on an **ephemeral, read-only deployment filesyst
 Run the automated test suite locally using `pytest`:
 
 ```bash
-pytest -v
+python -m pytest -v
 ```
 
 ---
